@@ -31,24 +31,7 @@ Inspired by the tiered context architectures described in [Context Management fo
      - **All Offloaded Artifact Handles & Workspace File Pointers** (enabling full needle recovery even after 3+ consecutive Stage-3 compactions)
      - **Condensed Progress History** (via an information-density extractive summarizer by default, or optional stdlib `urllib.request` OpenAI / Anthropic HTTP adapters).
 
-```mermaid
-flowchart TD
-    In["Incoming Agent Turn + Tool Outputs"] --> S1["Stage 1: Tool-Result Offload"]
-    S1 -->|"Payload > Token/Byte Threshold"| Store[("Content-Addressed ArtifactStore\nblobs/<id>.txt + meta/<id>.json")]
-    Store -->|"Compact Head/Tail Preview + artifact://id"| B1{"Context Tokens >\nStage 2 Budget (85%)?"}
-    S1 -->|"Payload <= Threshold"| B1
-
-    B1 -->|"No"| Out["Boundary-Verified Active Context"]
-    B1 -->|"Yes"| S2["Stage 2: Historical Write-Arg Eviction\n(Protect Recent N Atomic Turns)"]
-    S2 -->|"Replace Inline Payloads with\nPath + Byte + SHA-256 Pointers"| B2{"Context Tokens Still >\nStage 3 Budget (85%)?"}
-
-    B2 -->|"No (Stage 2 Absorbed Pressure)"| Out
-    B2 -->|"Yes"| S3["Stage 3: Boundary-Safe Summarization\n(Never Split tool_call / tool_result Pairs)"]
-    S3 -->|"Preserve Objective + Checklist +\nAll artifact:// Handles"| Ckpt["Structured State Checkpoint + Protected Tail"]
-    Ckpt --> Out
-
-    Out -.->|"Agent Queries Surviving Handle:\ngrep_artifacts() + read_artifact()"| Store
-```
+![Tool offloading, historical argument eviction and boundary-safe summaries reduce context pressure in order.](docs/architecture.svg)
 
 ---
 

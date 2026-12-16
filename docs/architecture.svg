@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="780" viewBox="0 0 960 780" role="img" aria-labelledby="title description">
+  <title id="title">Tool offloading, historical argument eviction and boundary-safe summaries reduce context pressure in order.</title>
+  <desc id="description">Store large tool results separately and keep a preview and handle. If usage still exceeds the threshold, replace older write payloads with pointers. Summarize only when needed, preserving paired calls and results. Keep the checkpoint and recent turns available and use handles to retrieve saved artifacts.</desc>
+  <defs>
+    <style>
+      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
+      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
+      .neutral {color:var(--line)} .ink {color:var(--end)}
+      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
+      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .return {stroke-dasharray:7 7}
+      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
+      .well {fill:currentColor;fill-opacity:.1}
+      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
+      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
+      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
+      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
+      @media (prefers-color-scheme:dark) {
+        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
+        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
+      }
+    </style>
+    <g id="doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="gauge" class="glyph"><path d="M5 35a20 20 0 1 1 38 0H5ZM9 22l4 2m4-12 2 4m12-4-2 4m10 6-4 2M24 30l7-11"/><circle cx="24" cy="30" r="3"/></g>
+    <g id="file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+    <g id="check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+  </defs>
+  <rect class="page outline" x="1" y="1" width="958" height="778" rx="24"/>
+  <g class="neutral"><path d="M480 95V129" class="line"/><path d="M474 125h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 227V261" class="line"/><path d="M474 257h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 359V393" class="line"/><path d="M474 389h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 491V525" class="line"/><path d="M474 521h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 623V657" class="line"/><path d="M474 653h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M93 314H48q-15 0 -15 15V695q0 15 15 15H152" class="line return"/><path d="M148 704v12l11 -6Z" fill="currentColor"/><g transform="translate(33 512) rotate(-90)"><rect class="page" x="-71.4" y="-14" width="142.8" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Within budget</text></g></g>
+  <g class="violet"><path d="M800 710H912q15 0 15 -15V197q0 -15 -15 -15H875" class="line return"/><path d="M879 176v12l-11 -6Z" fill="currentColor"/><g transform="translate(927 446) rotate(90)"><rect class="page" x="-105" y="-14" width="210" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Read saved artifacts</text></g></g>
+  <g class="ink"><rect class="box" x="162" y="26" width="636" height="68" rx="34"/><circle class="well" cx="208" cy="60" r="27"/><use xlink:href="#doc" transform="translate(191 43) scale(0.71)"/><text x="511" y="68" class="main" font-size="25" >Receive an agent turn and tool outputs</text></g>
+  <g class="green"><rect class="box" x="95" y="138" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="182" r="27"/><use xlink:href="#db" transform="translate(124 165) scale(0.71)"/><text x="511" y="178" class="title" font-size="23" >Offload oversized results</text><text x="511" y="204" class="body" font-size="19" >Save the full artifact. Keep a preview and a retrievable handle.</text></g>
+  <g class="violet"><rect class="box" x="95" y="270" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="314" r="27"/><use xlink:href="#gauge" transform="translate(124 297) scale(0.71)"/><text x="511" y="310" class="title" font-size="23" >Check the context budget</text><text x="511" y="336" class="body" font-size="19" >If usage still exceeds 85%, reduce historical write arguments.</text></g>
+  <g class="blue"><rect class="box" x="95" y="402" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="446" r="27"/><use xlink:href="#file" transform="translate(124 429) scale(0.71)"/><text x="511" y="442" class="title" font-size="23" >Replace older payloads with pointers</text><text x="511" y="468" class="body" font-size="19" >Protect recent turns. Skip summarization if the window now fits.</text></g>
+  <g class="green"><rect class="box" x="95" y="534" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="578" r="27"/><use xlink:href="#stack" transform="translate(124 561) scale(0.71)"/><text x="511" y="574" class="title" font-size="23" >Summarize only if still over budget</text><text x="511" y="600" class="body" font-size="19" >Keep tool calls paired with results. Preserve goals, checklists and handles.</text></g>
+  <g class="ink"><rect class="box" x="162" y="666" width="636" height="88" rx="34"/><circle class="well" cx="208" cy="710" r="27"/><use xlink:href="#check" transform="translate(191 693) scale(0.71)"/><text x="511" y="706" class="main" font-size="25" >Verify the active context</text><text x="511" y="732" class="body" font-size="19" >Retain the structured checkpoint and protected tail.</text></g>
+</svg>
