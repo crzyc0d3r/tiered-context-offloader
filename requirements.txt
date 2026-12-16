@@ -1,0 +1,3 @@
+# Runtime requires Python 3.10+ standard library only (zero third-party dependencies).
+# Optional live LLM summarization uses stdlib urllib.request when OPENAI_API_KEY
+# or ANTHROPIC_API_KEY + ANTHROPIC_MODEL are set in the environment.
