@@ -616,8 +616,9 @@ class TestSummarizerAdaptersAndCLI(unittest.TestCase):
 
     def test_cli_json_execution_succeeds(self) -> None:
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            exit_code = cli_main(["--turns", "34", "--budget-ratio", "0.18", "--json"])
+        with mock.patch.dict(os.environ, {}, clear=True):
+            with contextlib.redirect_stdout(buf):
+                exit_code = cli_main(["--turns", "34", "--budget-ratio", "0.18", "--json"])
         self.assertEqual(exit_code, 0)
         parsed = json.loads(buf.getvalue())
         self.assertTrue(parsed["passed"])
