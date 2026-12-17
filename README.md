@@ -19,7 +19,7 @@ Inspired by the tiered context architectures described in [Context Management fo
 
 2. **Stage 2 — Historical Write-Argument Eviction (Structural Deduplication)**
    - Triggered only after active context tokens cross a configurable budget ratio (default `85%`).
-   - Scans older file-mutation tool calls (`write_file`, `edit_file`, `patch_file`, etc.) outside the `N` most recent protected atomic turns and replaces bulky inline code/text arguments with deterministic `[EVICTED_WRITE_ARG path="..." field="..." bytes=... lines=... sha256=...]` pointers.
+   - Scans older file-mutation tool calls (`write_file`, `edit_file`, `patch_file`, etc.) outside the $`N`$ most recent protected atomic turns and replaces bulky inline code/text arguments with deterministic `[EVICTED_WRITE_ARG path="..." field="..." bytes=... lines=... sha256=...]` pointers.
    - Because written file contents already live on the workspace filesystem, evicting stale inline write arguments recovers substantial budget **before** conversational summarization is ever needed.
 
 3. **Stage 3 — Boundary-Safe Structured Summarization (Loss-Minimized Compaction)**
