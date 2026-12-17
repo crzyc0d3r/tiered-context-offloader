@@ -15,7 +15,7 @@
       .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
       .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
       .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
-      @media (prefers-color-scheme:dark) {
+      @media (prefers-color-scheme: dark) {
         svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
         .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
       }

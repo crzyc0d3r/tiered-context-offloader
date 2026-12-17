@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict
 import json
+import math
 import sys
 from typing import Sequence
 
@@ -124,15 +125,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.protected_turns < 0:
+        parser.error(f"--protected-turns must be >= 0, got {args.protected_turns}")
+    if args.seed < 0:
+        parser.error(f"--seed must be >= 0, got {args.seed}")
+    if not math.isfinite(args.budget_ratio):
+        parser.error(f"--budget-ratio must be finite, got {args.budget_ratio!r}")
+
     summarizer = build_default_summarizer()
-    report = run_evaluation(
-        num_turns=args.turns,
-        budget_ratio=args.budget_ratio,
-        protected_recent_turns=args.protected_turns,
-        seed=args.seed,
-        store_dir=args.store_dir,
-        summarizer=summarizer,
-    )
+    try:
+        report = run_evaluation(
+            num_turns=args.turns,
+            budget_ratio=args.budget_ratio,
+            protected_recent_turns=args.protected_turns,
+            seed=args.seed,
+            store_dir=args.store_dir,
+            summarizer=summarizer,
+        )
+    except ValueError as exc:
+        parser.error(str(exc))
 
     if args.as_json:
         payload = asdict(report)

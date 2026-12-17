@@ -271,11 +271,12 @@ class ArtifactStore:
         """
         flags = re.IGNORECASE if ignore_case else 0
         compiled = re.compile(pattern, flags)
-
         if handle is not None:
             records: Iterable[ArtifactRecord] = [self.get_record(handle)]
         else:
             records = self.list_records()
+        if max_matches <= 0:
+            return []
 
         matches: list[GrepMatch] = []
         ctx = max(0, context_lines)
